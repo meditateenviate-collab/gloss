@@ -1,0 +1,71 @@
+import { motion } from 'motion/react';
+import Pricing from '../components/Pricing';
+import BookingForm from '../components/BookingForm';
+import { ChevronLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+export default function Tiers() {
+  const navigate = useNavigate();
+  
+  const handleSelectTier = (tier: string) => {
+    // Update the hash so BookingForm picks it up
+    window.location.hash = `?tier=${encodeURIComponent(tier)}`;
+    
+    // Scroll to the booking form
+    const bookingSection = document.getElementById('booking-section');
+    if (bookingSection) {
+      bookingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="pt-32 pb-20">
+      <div className="max-w-7xl mx-auto px-4 mb-12">
+        <motion.button
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-sm font-bold group"
+        >
+          <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          Back to Home
+        </motion.button>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="mb-32"
+      >
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Investment <span className="text-gradient-blue">Tiers</span></h2>
+          <p className="text-gray-400 max-w-2xl mx-auto px-4">Choose the perfect level of care for your vehicle. Each tier is designed to provide exceptional value and results.</p>
+        </div>
+        <Pricing onSelectTier={handleSelectTier} />
+      </motion.div>
+
+      <div id="booking-section" className="max-w-7xl mx-auto px-4 mb-24 scroll-mt-32">
+        <div className="max-w-3xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="glass-dark p-8 md:p-12 rounded-[3rem] border border-white/10"
+          >
+            <BookingForm />
+          </motion.div>
+        </div>
+      </div>
+      
+      <div className="max-w-3xl mx-auto px-4 mt-32 md:mt-48 text-center">
+        <p className="text-gray-500 text-sm font-light italic">
+          "Every dollar you invest in our tiers goes directly towards our dream. 
+          We are just two kids trying to make it, and we promise to treat your car 
+          like it's our own."
+        </p>
+      </div>
+    </div>
+  );
+}

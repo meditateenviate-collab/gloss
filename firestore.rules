@@ -1,0 +1,72 @@
+import { motion } from 'motion/react';
+import { Heart } from 'lucide-react';
+
+export default function OurStory() {
+  return (
+    <section id="story" className="pt-8 pb-4 px-4 bg-brand-black relative overflow-hidden">
+      {/* Subtle background elements */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-brand-blue rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-blue rounded-full blur-[150px]" />
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center mb-16"
+        >
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.1, 1],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ duration: 4, repeat: Infinity }}
+            className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 border border-white/10 mb-8"
+          >
+            <Heart className="w-6 h-6 text-red-500 fill-red-500/20" />
+          </motion.div>
+          
+          <h2 className="text-5xl md:text-7xl font-display font-bold mb-12 tracking-tight">
+            Our <span className="text-gradient-silver underline decoration-brand-blue/30 underline-offset-8">Story</span>
+          </h2>
+          
+          <div className="space-y-8 text-xl text-gray-400 font-light leading-relaxed text-left md:text-center">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              We are two <span className="text-white font-medium">15-year-old boys</span> from Toronto who invested every dollar we saved from odd jobs into <span className="text-brand-blue font-bold">autoglossy</span>. 
+              While others were out, we were working—mowing lawns and shoveling snow to build a future.
+            </motion.p>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="relative py-4"
+            >
+              <p className="italic text-2xl text-white font-display relative z-10">
+                "This business isn't just a job. It's everything we have."
+              </p>
+            </motion.div>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Every car we detail is a chance to prove our dedication. We don't have a corporate office—just our passion and the hope that you'll give two kids a chance to show you what true sacrifice looks like.
+            </motion.p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

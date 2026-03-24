@@ -1,0 +1,65 @@
+import { GoogleGenAI } from "@google/genai";
+
+const CACHE_KEY = 'autoglossy_logo_v1';
+
+const FALLBACK_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230066FF'/%3E%3Cpath d='M20 50 L80 50 M50 20 L50 80' stroke='white' stroke-width='5'/%3E%3C/svg%3E";
+
+export async function getLogo(): Promise<string> {
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) return cached;
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.warn("GEMINI_API_KEY not found. Using fallback logo.");
+    return FALLBACK_LOGO;
+  }
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash-image',
+      contents: {
+        parts: [
+          {
+            text: "A high-tech, modern, and engaging logo for a premium car detailing business called 'autoglossy'. The logo should feature a stylized, sleek car silhouette with a brilliant, electric blue glow and a metallic silver finish. It should look professional, interactive, and high-end. Minimalist but impactful. Clean white background, centered.",
+          },
+        ],
+      },
+      config: {
+        imageConfig: {
+          aspectRatio: "1:1"
+        }
+      }
+    });
+
+    let base64Data = '';
+    for (const part of response.candidates[0].content.parts) {
+      if (part.inlineData) {
+        base64Data = part.inlineData.data;
+        break;
+      }
+    }
+
+    if (base64Data) {
+      const dataUrl = `data:image/png;base64,${base64Data}`;
+      localStorage.setItem(CACHE_KEY, dataUrl);
+      updateFavicon(dataUrl);
+      return dataUrl;
+    }
+  } catch (error) {
+    console.error("Error generating logo:", error);
+  }
+
+  return FALLBACK_LOGO;
+}
+
+export function updateFavicon(dataUrl: string) {
+  const link = (document.querySelector("link[rel*='icon']") as HTMLLinkElement) || document.createElement('link');
+  const mimeType = dataUrl.split(';')[0].split(':')[1] || 'image/png';
+  link.type = mimeType;
+  link.rel = 'shortcut icon';
+  link.href = dataUrl;
+  if (!document.querySelector("link[rel*='icon']")) {
+    document.getElementsByTagName('head')[0].appendChild(link);
+  }
+}
